@@ -1,0 +1,98 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="Faculty_workload_mgmt.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %></title>
+
+    <style>
+        /* 🔥 FULL HEIGHT FIX */
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: 'Segoe UI';
+        }
+
+        /* 🔥 FLEX STRUCTURE */
+        form {
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #343a40;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .brand {
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .nav-links a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* 🔥 MAIN CONTENT EXPAND */
+        .container {
+            flex: 1;
+            padding: 30px;
+        }
+
+        /* Footer (FIXED BOTTOM LOOK) */
+        footer {
+            text-align: center;
+            padding: 12px;
+            color: white;
+
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+
+</head>
+
+<body>
+
+<form runat="server">
+
+    <!-- 🔥 NAVBAR -->
+    <div class="navbar">
+        <div class="brand">Faculty Workload Management System</div>
+
+        <div class="nav-links">
+            <a href="Default.aspx">Home</a>
+            <a href="Login.aspx">Login</a>
+            <a href="Register.aspx">Register</a>
+        </div>
+    </div>
+
+    <!-- 🔥 MAIN CONTENT -->
+    <div class="container">
+        <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+    </div>
+
+    <!-- 🔥 FOOTER -->
+    <footer>
+        © <%: DateTime.Now.Year %> - Faculty Workload Management System
+    </footer>
+
+</form>
+
+</body>
+</html>
